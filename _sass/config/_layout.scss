@@ -83,7 +83,7 @@ $grid-full: (
 
 $breakpoints: (
   s : 500px,
-  712: 712px,  //for nav
+  nav : 712px,  //for nav. Keep keys non-numeric: Ruby Sass (GitHub Pages) fails at random on maps that mix number and text keys
   m : 1000px,
   l : 1200px,
 );

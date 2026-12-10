@@ -102,7 +102,7 @@ header {
     grid-column: 3/-1;
     justify-self: end;
     display: none;
-    @include respond-to(712) {
+    @include respond-to(nav) {
       display: block;
     }
   }
@@ -131,7 +131,7 @@ header {
     display: inline-block;
     grid-column: 3/-1;
     justify-self: end;
-    @include respond-to(712) {
+    @include respond-to(nav) {
       display: none;
     }
   }
