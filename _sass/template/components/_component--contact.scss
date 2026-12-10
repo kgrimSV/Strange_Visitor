@@ -20,6 +20,13 @@
     @include stack(md);
   }
 
+  // Form is disabled: dim the heading and everything in the form. Opacity is
+  // set on these, not .contact, so the section's #eee background is unchanged.
+  h2,
+  form {
+    opacity: .4;
+  }
+
   form p, form .checks {
     grid-column: span 4;
     @include stack(sm);
@@ -61,6 +68,8 @@
     margin-top: 4px;
     border-radius: 6px;
     border: 1px solid #ddd;
+    // Keep fields white; browsers grey out disabled fields by default.
+    background-color: #fff;
   }
 
   form .email textarea {
@@ -81,6 +90,18 @@
   form button:hover {
     background-color: #1c1c1c;
     opacity: .75;
+  }
+
+  // Disabled state: no hover change, keep the accent background.
+  form input:disabled,
+  form textarea:disabled,
+  form button:disabled {
+    cursor: not-allowed;
+  }
+
+  form button:disabled:hover {
+    background-color: var(--accent);
+    opacity: 1;
   }
 
 

@@ -3,6 +3,13 @@
 
 		<h2>Contact</h2>
 
+		{% comment %}
+		  Form disabled. To re-enable: remove the `disabled` attributes below,
+		  restore class="g-recaptcha" on the Send button, and remove the
+		  opacity/:disabled rules in _sass/template/components/_component--contact.scss.
+		  (reCAPTCHA strips `disabled` from any .g-recaptcha button, so the
+		  class has to stay off while the form is disabled.)
+		{% endcomment %}
 
 
 		<form
@@ -15,28 +22,28 @@
 
 			<div class='checks'>
 				<p>I&rsquo;m interested in:</p>
-				<label for="sff"><input type="checkbox" id="sff" name="service" value="Short Fiction Coaching"> Short Fiction Coaching</label><br>
-				<label for="br"><input type="checkbox" id="br" name="service" value="Beta Reading"> Beta Reading</label><br>
-				<label for="me"><input type="checkbox" id="me" name="service" value="Manuscript Evaluation"> Manuscript Evaluation</label><br>
-				<label for="de"><input type="checkbox" id="de" name="service" value="Developmental Edit"> Developmental Editing</label><br>
-				<label for="le"><input type="checkbox" id="le" name="service" value="Line Edit"> Line Editing</label><br>
-				<label for="other"><input type="checkbox" id="other" name="service" value="Other"> Other/I&rsquo;m not sure</label>
+				<label for="sff"><input type="checkbox" id="sff" name="service" value="Short Fiction Coaching" disabled> Short Fiction Coaching</label><br>
+				<label for="br"><input type="checkbox" id="br" name="service" value="Beta Reading" disabled> Beta Reading</label><br>
+				<label for="me"><input type="checkbox" id="me" name="service" value="Manuscript Evaluation" disabled> Manuscript Evaluation</label><br>
+				<label for="de"><input type="checkbox" id="de" name="service" value="Developmental Edit" disabled> Developmental Editing</label><br>
+				<label for="le"><input type="checkbox" id="le" name="service" value="Line Edit" disabled> Line Editing</label><br>
+				<label for="other"><input type="checkbox" id="other" name="service" value="Other" disabled> Other/I&rsquo;m not sure</label>
 			</div>
 
 
 			<div class='email'>
 				<label>
 			    Your email:<br>
-			    <input type="email" name="email">
+			    <input type="email" name="email" disabled>
 			  </label>
 
 			  <label>
 			    Your message:<br>
-			    <textarea name="message"></textarea>
+			    <textarea name="message" disabled></textarea>
 			  </label>
 
-			  <button class="g-recaptcha" data-sitekey="6LetWx0qAAAAAPc5zL3otVzUPgPMdCCIrUjyOA79"
-            data-callback='onSubmit' data-action='submit'>Send</button>
+			  <button data-sitekey="6LetWx0qAAAAAPc5zL3otVzUPgPMdCCIrUjyOA79"
+            data-callback='onSubmit' data-action='submit' disabled>Send</button>
 			</div>
 		  
 		  
