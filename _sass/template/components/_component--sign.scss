@@ -1,0 +1,166 @@
+/**
+  * Component: Sign
+  *
+  * @description
+  * "Sorry" sign hung over the disabled contact form. The string, holes and
+  * board are drawn in CSS; the "Sorry" lettering is assets/images/sorry.svg.
+  * app.js adds .is-swinging each time the sign scrolls into view, which
+  * swings it from the peak of the string.
+  */
+
+
+$sign-tilt: -2.75deg;        // resting angle
+$sign-string-height: 56px;   // peak of the string down to the top of the board
+$sign-hole-inset: 14px;      // hole centers, measured from the board's top corners
+$sign-hole-size: 9px;
+$sign-string: transparent calc(50% - 1px), var(--dark) calc(50% - .5px), var(--dark) calc(50% + .5px), transparent calc(50% + 1px);
+
+
+// Keeps the swinging sign from widening the page on narrow screens.
+// Only the x axis is clipped, so the string can still rise above the section.
+.contact {
+  overflow-x: clip;
+}
+
+.contact .layout-wrapper {
+  position: relative;
+}
+
+.sign {
+  position: absolute;
+  z-index: 1;
+  // Narrow windows: centred, hanging just below the "Contact" heading.
+  top: 56px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 480px;
+  max-width: calc(100vw - 48px);
+
+  // Form is stacked: hang on the right so the "Contact" heading stays visible.
+  @include respond-to(s) {
+    // Peak of the string sits 48px above the grey section (.contact has 32px top padding).
+    top: -80px;
+    left: auto;
+    right: 0;
+    transform: none;
+    max-width: calc(100vw - 64px);
+  }
+
+  // Line the board up with the email/message column (grid columns 2-4).
+  @include respond-to(m) {
+    left: calc((100% - #{3 * map-get($grid-4, gutter-h)}) / 4 + #{map-get($grid-4, gutter-h)});
+    right: auto;
+  }
+}
+
+.sign__hanger {
+  position: relative;
+  padding-top: $sign-string-height;
+  transform: rotate($sign-tilt);
+  transform-origin: 50% 0; // the peak of the string
+
+  // The string: one diagonal line from each hole up to the peak
+  &::before,
+  &::after {
+    content: '';
+    position: absolute;
+    z-index: 1;
+    top: 0;
+    width: calc(50% - #{$sign-hole-inset});
+    height: $sign-string-height + $sign-hole-inset;
+  }
+
+  &::before {
+    left: $sign-hole-inset;
+    background: linear-gradient(to bottom right, $sign-string);
+  }
+
+  &::after {
+    right: $sign-hole-inset;
+    background: linear-gradient(to bottom left, $sign-string);
+  }
+}
+
+.sign__board {
+  position: relative;
+  padding: 24px 20px 22px;
+  border-radius: 10px;
+
+  @include respond-to(s) {
+    padding: 32px 32px 30px;
+  }
+  background-color: var(--sign-red);
+
+  // Holes the string runs through
+  &::before,
+  &::after {
+    content: '';
+    position: absolute;
+    z-index: 2;
+    top: $sign-hole-inset - $sign-hole-size * .5;
+    width: $sign-hole-size;
+    height: $sign-hole-size;
+    border-radius: 50%;
+    background-color: #fff;
+  }
+
+  &::before {
+    left: $sign-hole-inset - $sign-hole-size * .5;
+  }
+
+  &::after {
+    right: $sign-hole-inset - $sign-hole-size * .5;
+  }
+}
+
+.sign__title {
+  display: block;
+  width: 100%;
+  height: auto;
+  margin-bottom: 18px;
+}
+
+.sign .sign__message {
+  @include typestyle($sans-lg-reg); // the site's h2 style
+  color: var(--light);
+  text-wrap: balance;
+}
+
+// Narrow windows: the site's md style (h3/.deck) so the message fits the smaller board
+@media screen and (max-width: #{map-get($breakpoints, s) - 1px}) {
+  .sign .sign__message {
+    @include make-typestyle(map-get($sans-md-reg, null));
+  }
+}
+
+// Drop the baseline-grid and paragraph margins the type style and p rules add;
+// the board's padding does the spacing. Higher specificity so it also beats
+// the type style's breakpoint rules; !important because stack() on p uses it.
+.sign .sign__board .sign__message {
+  margin-top: 0;
+  margin-bottom: 0 !important;
+}
+
+
+// Swing
+// ----------------------------------------------------------------------------
+
+// Two full swings, each smaller than the last, then back to rest
+@keyframes sign-swing {
+  0%    { transform: rotate($sign-tilt);           animation-timing-function: ease-out; }
+  12.5% { transform: rotate($sign-tilt + 7deg);    animation-timing-function: ease-in-out; }
+  37.5% { transform: rotate($sign-tilt - 5deg);    animation-timing-function: ease-in-out; }
+  62.5% { transform: rotate($sign-tilt + 3deg);    animation-timing-function: ease-in-out; }
+  87.5% { transform: rotate($sign-tilt - 1.5deg);  animation-timing-function: ease-in-out; }
+  100%  { transform: rotate($sign-tilt); }
+}
+
+.sign.is-swinging .sign__hanger {
+  animation: sign-swing 2.4s;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .sign.is-swinging .sign__hanger {
+    animation: none;
+  }
+}

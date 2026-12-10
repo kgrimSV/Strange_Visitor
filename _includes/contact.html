@@ -5,11 +5,22 @@
 
 		{% comment %}
 		  Form disabled. To re-enable: remove the `disabled` attributes below,
-		  restore class="g-recaptcha" on the Send button, and remove the
-		  opacity/:disabled rules in _sass/template/components/_component--contact.scss.
+		  restore class="g-recaptcha" on the Send button, remove the
+		  opacity/:disabled rules in _sass/template/components/_component--contact.scss,
+		  and remove the sign below plus its import in assets/css/main.scss
+		  (_sass/template/components/_component--sign.scss).
 		  (reCAPTCHA strips `disabled` from any .g-recaptcha button, so the
 		  class has to stay off while the form is disabled.)
 		{% endcomment %}
+
+		<div class='sign js-swing'>
+			<div class='sign__hanger'>
+				<div class='sign__board'>
+					<img class='sign__title' src='{{ site.url }}/assets/images/sorry.svg' alt='Sorry' width='420' height='138'>
+					<p class='sign__message'>Editing services are on hiatus. Check back soon!</p>
+				</div>
+			</div>
+		</div>
 
 
 		<form

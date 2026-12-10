@@ -58,3 +58,27 @@ for (i = 0; i < acc.length; i++) {
 } 
 
 
+
+
+
+// Swing the contact form's "Sorry" sign each time it scrolls into view
+// ----------------------------------------------------------------------------
+var swingers = document.getElementsByClassName('js-swing');
+
+if (swingers.length > 0 && 'IntersectionObserver' in window) {
+	var swingObserver = new IntersectionObserver(function(entries) {
+		entries.forEach(function(entry) {
+			if (entry.intersectionRatio >= 0.5) {
+				// Half the sign is on screen: swing (the CSS animation restarts each time the class is re-added)
+				entry.target.classList.add('is-swinging');
+			} else if (!entry.isIntersecting) {
+				// Fully off screen: reset so it swings again next time
+				entry.target.classList.remove('is-swinging');
+			}
+		});
+	}, { threshold: [0, 0.5] });
+
+	Array.prototype.forEach.call(swingers, function(el) {
+		swingObserver.observe(el);
+	});
+}
